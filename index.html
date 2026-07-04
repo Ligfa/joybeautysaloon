@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joy Beauty Salon | Home</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#fffafc;
+        }
+
+        header{
+            background:#d63384;
+            color:white;
+            padding:15px 0;
+        }
+
+        nav{
+            width:90%;
+            margin:auto;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        nav ul{
+            list-style:none;
+            display:flex;
+        }
+
+        nav ul li{
+            margin-left:20px;
+        }
+
+        nav ul li a{
+            color:white;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        nav ul li a:hover{
+            color:yellow;
+        }
+
+        .hero{
+            background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+            url("https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1350&q=80");
+            background-size:cover;
+            background-position:center;
+            height:90vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            color:white;
+            text-align:center;
+        }
+
+        .hero h1{
+            font-size:55px;
+        }
+
+        .hero p{
+            margin:20px 0;
+            font-size:20px;
+        }
+
+        .btn{
+            background:#d63384;
+            color:white;
+            padding:12px 25px;
+            text-decoration:none;
+            border-radius:5px;
+        }
+
+        .btn:hover{
+            background:#a61e65;
+        }
+
+        section{
+            width:90%;
+            margin:50px auto;
+        }
+
+        h2{
+            text-align:center;
+            color:#d63384;
+            margin-bottom:30px;
+        }
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:20px;
+        }
+
+        .card{
+            background:white;
+            box-shadow:0 0 10px rgba(0,0,0,.15);
+            padding:20px;
+            border-radius:10px;
+            text-align:center;
+        }
+
+        .card h3{
+            color:#d63384;
+            margin-bottom:10px;
+        }
+
+        footer{
+            background:#222;
+            color:white;
+            text-align:center;
+            padding:20px;
+            margin-top:50px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<header>
+
+<nav>
+
+<h2>Joy Beauty Salon</h2>
+
+<ul>
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="about.html">About</a></li>
+
+<li><a href="services.html">Services</a></li>
+
+<li><a href="gallery.html">Gallery</a></li>
+
+<li><a href="contact.html">Contact</a></li>
+
+</ul>
+
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div>
+
+<h1>Welcome to Joy Beauty Salon</h1>
+
+<p>Your Beauty Is Our Passion</p>
+
+<a href="services.html" class="btn">View Services</a>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Our Popular Services</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Hair Styling</h3>
+<p>Professional hair cutting, styling and treatment.</p>
+</div>
+
+<div class="card">
+<h3>Makeup</h3>
+<p>Bridal, party and professional makeup services.</p>
+</div>
+
+<div class="card">
+<h3>Manicure & Pedicure</h3>
+<p>Relaxing nail care and beauty treatments.</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Why Choose Us?</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Experienced Staff</h3>
+<p>Qualified beauty professionals with years of experience.</p>
+</div>
+
+<div class="card">
+<h3>Quality Products</h3>
+<p>We use premium beauty products for the best results.</p>
+</div>
+
+<div class="card">
+<h3>Affordable Prices</h3>
+<p>Excellent beauty services at reasonable prices.</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>About Joy Beauty Salon</h2>
+
+<p style="text-align:center;font-size:18px;line-height:1.8;">
+Joy Beauty Salon is committed to providing exceptional beauty services in a friendly and relaxing environment. We specialize in hair care, makeup, nail care, facial treatments and much more. Our goal is to ensure every client leaves looking beautiful and feeling confident.
+</p>
+
+</section>
+
+<footer>
+
+<p>
+
+© 2026 Joy Beauty Salon. All Rights Reserved.
+
+</p>
+
+</footer>
+
+</body>
+</html>
