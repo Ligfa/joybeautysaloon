@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>M-PESA Bill Payment</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f2f7f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .payment-container {
+            width: 400px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .mpesa {
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 7px;
+            background: #168a45;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #106c36;
+        }
+
+        button:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        #message {
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="payment-container">
+
+    <div class="mpesa">M-PESA</div>
+
+    <h2>Pay Your Bill</h2>
+
+    <form id="paymentForm">
+
+        <label for="billType">Bill Type</label>
+
+        <select id="billType" name="billType" required>
+            <option value="">-- Select Bill --</option>
+            <option value="electricity">Electricity</option>
+            <option value="water">Water</option>
+            <option value="internet">Internet</option>
+            <option value="school">School Fees</option>
+            <option value="other">Other</option>
+        </select>
+
+
+        <label for="accountNumber">Account / Bill Number</label>
+
+        <input
+            type="text"
+            id="accountNumber"
+            name="accountNumber"
+            placeholder="Enter account number"
+            required
+        >
+
+
+        <label for="phone">M-PESA Phone Number</label>
+
+        <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="07XXXXXXXX or 2547XXXXXXXX"
+            required
+        >
+
+
+        <label for="amount">Amount (KES)</label>
+
+        <input
+            type="number"
+            id="amount"
+            name="amount"
+            placeholder="Enter amount"
+            min="1"
+            required
+        >
+
+
+        <button type="submit" id="payButton">
+            Pay with M-PESA
+        </button>
+
+    </form>
+
+    <div id="message"></div>
+
+</div>
+
+
+<script>
+
+document.getElementById("paymentForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const button = document.getElementById("payButton");
+    const message = document.getElementById("message");
+
+    const billType = document.getElementById("billType").value;
+    const accountNumber = document.getElementById("accountNumber").value;
+    const phone = document.getElementById("phone").value;
+    const amount = document.getElementById("amount").value;
+
+
+    button.disabled = true;
+    button.innerText = "Sending M-PESA Prompt...";
+
+    message.innerText = "Please wait...";
+
+
+    try {
+
+        const response = await fetch("/api/mpesa/pay", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                billType: billType,
+                accountNumber: accountNumber,
+                phone: phone,
+                amount: amount
+
+            })
+
+        });
+
+
+        const data = await response.json();
+
+
+        if (data.success) {
+
+            message.innerText =
+                "M-PESA prompt sent. Check your phone and enter your M-PESA PIN.";
+
+        } else {
+
+            message.innerText =
+                data.message || "Payment request failed.";
+
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        message.innerText =
+            "Unable to connect to the payment server.";
+
+    }
+
+
+    button.disabled = false;
+    button.innerText = "Pay with M-PESA";
+
+});
+
+</script>
+
+</body>
+</html>
